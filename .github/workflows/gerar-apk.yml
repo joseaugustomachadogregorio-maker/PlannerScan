@@ -34,6 +34,12 @@ jobs:
       - name: Extrair projeto Android
         run: unzip -q PlannerScan_0_3_Android.zip -d projeto
 
+          
+      - name: Corrigir compatibilidade Java e Kotlin
+        working-directory: projeto/PlannerScan_0_3_Android
+        run: |
+          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
+
       - name: Compilar APK
         working-directory: projeto/PlannerScan_0_3_Android
         run: gradle --no-daemon assembleDebug
