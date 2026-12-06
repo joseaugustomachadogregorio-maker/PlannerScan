@@ -1,3 +1,4 @@
+
 name: Gerar APK do PlannerScan
 
 on:
@@ -34,11 +35,12 @@ jobs:
       - name: Extrair projeto Android
         run: unzip -q PlannerScan_0_3_Android.zip -d projeto
 
-          
-      - name: Corrigir compatibilidade Java e Kotlin
+      - name: Corrigir versoes Java e Kotlin
         working-directory: projeto/PlannerScan_0_3_Android
         run: |
-          sed -i 's/JavaVersion.VERSION_1_8/JavaVersion.VERSION_17/g' app/build.gradle.kts
+          sed -i 's/VERSION_1_8/VERSION_17/g; s/"1\.8"/"17"/g' app/build.gradle.kts
+          echo "Configuracao encontrada:"
+          grep -nE 'VERSION_|jvmTarget|sourceCompatibility|targetCompatibility' app/build.gradle.kts
 
       - name: Compilar APK
         working-directory: projeto/PlannerScan_0_3_Android
